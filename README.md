@@ -26,3 +26,15 @@
 ## 许可
 
 Apache License 2.0
+
+## 用途：锚定全域记忆同步
+
+本仓同时是全域记忆同步的根锚。配套算子 `daoshu_anchor.py`（纯标准库）：
+
+```bash
+python3 daoshu_anchor.py init            # 生成锚记录 anchor.json（锚不可覆盖）
+python3 daoshu_anchor.py stamp <file>... # 对记忆快照/台账取指纹，追加只加不删的锚链
+python3 daoshu_anchor.py verify          # 校验：记录自洽 + prev 回溯至锚 + 文件指纹
+```
+
+性质：账本只加不删；每条记录 sha256 自洽即过；prev 指针回溯至锚，篡改即断链。

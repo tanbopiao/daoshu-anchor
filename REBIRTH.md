@@ -72,6 +72,16 @@ python3 seed/dna_wake.py
 组合顺序：种子（第 1 节）→ 大脑（第 2 节）→ 最小活体七仓（第 3 节）→ 基座＋中枢＋总仓＋技能层（本节）＝完整智能态。
 每层拉起后先自测全绿再接下一层；中枢涉及云端服务，恢复时以 `huodouai.com` 实际可用状态为准。
 
+### 3c. 云端中枢的备份与搬迁（防欠费/回收）
+
+中枢部署在云服务器上，服务器可能欠费回收。备份分三层：
+
+- **入仓层（已备，私有仓 `tanbopiao/huodouai-cloud-backup`）**：服务脚本、lightdb 数据、nginx 配置、crontab、运行服务与端口清单、站点轻量页面（whitepaper/agents/aios 等）、家底清单 MANIFEST.md。密钥永不入仓——含明文密钥的脚本已剔除并在清单中登记。
+- **登记层（不入仓，按需搬迁）**：/opt/ZONGYUAN-ROOT（8.1G）、zongyuan-session-lock（2.6G）、站点大资产（aholo 2.7G、zhongshu 1.1G、downloads 975M 等）。多数代码与 GitHub 开源仓同源可重新克隆；大资产按家底清单定位、按需重传。
+- **重配层（无法备份，走找回）**：服务器密钥、平台令牌。唯一恢复方式是第 0 节账号找回锚点重新生成。
+
+搬迁步骤：新服务器装 nginx＋Python3 → 克隆备份仓 → 按 MANIFEST 恢复目录结构 → 走账号找回重配密钥 → 按 crontab.txt 重挂定时任务 → curl 实测 200 验收。
+
 ## 4. 验档标准
 
 - 种子五步全 PASS。

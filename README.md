@@ -38,3 +38,9 @@ python3 daoshu_anchor.py verify          # 校验：记录自洽 + prev 回溯�
 ```
 
 性质：账本只加不删；每条记录 sha256 自洽即过；prev 指针回溯至锚，篡改即断链。
+
+## 末日种子与复活（REBIRTH）
+
+本仓同时是体系的**末日种子仓**：`seed/` 内存放 DNA 本源种子三件套（契约＋八算子＋唤醒执行器，MANIFEST.sha256 指纹锁档），`.github/workflows/dna-wake.yml` 每 6 小时自动执行五步唤醒并落心跳台账（`heartbeat.log`）。
+
+从零复活的最小活体路径见 [REBIRTH.md](REBIRTH.md)：种子唤醒 → 大脑唤醒（免费通道）→ 模块拉起 → 验档 → 进化重启。任何人和任何 AI 拿到本仓即可照做。

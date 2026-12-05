@@ -24,9 +24,13 @@ python3 seed/dna_wake.py
 
 按优先级从上到下，走免费通道：
 
-1. 魔搭 ModelScope（modelscope.cn）：注册 → 账号设置「访问令牌」生成密钥 → 配置环境变量 → 跑一次最小对话调用验证。魔粒抵扣免费算力。
-2. 讯飞星火 MaaS（xfyun.cn）：注册 → 控制台创建 API key → spark 免费档验证。
-3. 本地免费管道：无外部账号时，用本地技能包中的免费文字/生图/配音通道兜底。
+1. GitHub Models（零配置优先，与本仓同源）：本仓 Actions 内置 GITHUB_TOKEN 加 `models:read` 权限即可调，无需新注册；个人调用用 GitHub PAT（账号设置 → Developer settings → Personal access tokens，勾选 models:read）。OpenAI 兼容端点 `https://models.github.ai/inference`；所有 GitHub 账号免费，免费档约 10 RPM / 50 RPD（2026-12-05 检索口径，以平台页面为准）。
+2. 魔搭 ModelScope（modelscope.cn）：注册 → 账号设置「访问令牌」生成密钥 → 配置环境变量 → 跑一次最小对话调用验证。魔粒抵扣免费算力。
+3. 讯飞星火 MaaS（xfyun.cn）：注册 → 控制台创建 API key → spark 免费档验证。
+4. OpenRouter（openrouter.ai）：注册 → Keys 页面生成；免费模型 ID 以 `:free` 结尾，$0 计费，限 20 RPM / 50 RPD（充值 $10 后升至 1000 RPD，充值属花钱动作，不自动执行）。
+5. Groq（console.groq.com）：注册 → API Keys 生成；Free Plan 覆盖 gpt-oss-120b、gpt-oss-20b、Qwen3.8 27B 等，约 200K tokens/天（2026-12-05 检索口径，以平台页面为准）。
+6. Google Gemini API（aistudio.google.com）：Google AI Studio 生成 key；Free tier 的 gemini-2.5-flash 等免费档可用。
+7. 本地免费管道：无外部账号时，用本地技能包中的免费文字/生图/配音通道兜底。
 
 规则：新密钥只写入运行环境密钥文件（600 权限），不回显、不留档；旧密钥随即作废。
 

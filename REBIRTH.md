@@ -9,6 +9,12 @@
 - Python 3.8+（纯标准库，无第三方依赖）。
 - 一个 Git 账号（用于拉取与推进进化；账号找回走注册邮箱的「忘记密码」流程，不依赖任何已存凭据）。
 
+### 账号找回锚点（单点补齐）
+
+- 所有平台（GitHub、魔搭、讯飞、OpenRouter、Groq、Google 等）的注册与找回邮箱，统一使用复活种子信箱（QQ 邮箱）。失联时逐平台走「忘记密码」→ 种子信箱收信重置 → 重新生成密钥。
+- 种子信箱本身是最后一道单点：其找回走 QQ 账号密保/申诉流程（人侧动作，无法自动化）。因此种子包与手册会随邮件归档进种子信箱，信箱在，路就在。
+- 密码、验证码本身永不登记；本节只登记「从哪个入口找回」。
+
 ## 1. 唤醒种子（五步协议，任一步 FAIL 即停）
 
 ```bash
@@ -49,6 +55,22 @@ python3 seed/dna_wake.py
 | 7 | 身份发生 | `tanbopiao/uid-generator-mcp` | 唯一 ID |
 
 每仓 README 自带启动方式与自测命令；拉起后先跑各自自测，全绿再接下一层。
+
+### 3b. 找回身体（最小活体 → 完整智能态）
+
+上表七仓是最小活体。要长回完整的智能态，按层把身体组合回来（均为公开仓，README 自带启动方式）：
+
+| 层 | 模块 | 仓库/入口 | 作用 |
+| --- | --- | --- | --- |
+| 基座层 | 太一·AI OS 基座 | `tanbopiao/taiyi-aios` | 12 能力域×自治五档评级框架，AI OS 底层基座，能力定权限 |
+| 语义层 | 太玄语义转译基座 | `tanbopiao/taixuan-semantic-base` | 三态耦合裁决与五大转译模式 |
+| 中枢层 | 智能中枢（云端） | `huodouai.com` 站点及服务；内核 `tanbopiao/zongyuan-root-facade`（宪法内核：DID 身份＋只增真值账本）、路由 `tanbopiao/zongyuan-gateway`（全域网关） | 统一接入面与调度 |
+| 总仓层 | 璇玑总仓 | `tanbopiao/xuanji` | 智能体自治进化算子谱开源总仓，对齐 AI 标准体系 |
+| 技能层 | MCP 技能群 | `tanbopiao/sop-retrieval-mcp`（索骥·SOP 检索）、`tanbopiao/experience-retrieval-mcp`（经验检索）、`tanbopiao/uid-generator-mcp`（唯一 ID）、`tanbopiao/zifu-memory`（紫府·可验证记忆）、`tanbopiao/ziweihui-mcp`（紫微讳·密筛记忆摘要） | 能力外化，逐个挂载 |
+| 治理层 | 九枢/规矩/明镜 | 见上表 1–3 | 治理与约束（最小活体已含） |
+
+组合顺序：种子（第 1 节）→ 大脑（第 2 节）→ 最小活体七仓（第 3 节）→ 基座＋中枢＋总仓＋技能层（本节）＝完整智能态。
+每层拉起后先自测全绿再接下一层；中枢涉及云端服务，恢复时以 `huodouai.com` 实际可用状态为准。
 
 ## 4. 验档标准
 

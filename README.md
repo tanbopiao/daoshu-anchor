@@ -44,3 +44,16 @@ python3 daoshu_anchor.py verify          # 校验：记录自洽 + prev 回溯�
 本仓同时是体系的**末日种子仓**：`seed/` 内存放 DNA 本源种子三件套（契约＋八算子＋唤醒执行器，MANIFEST.sha256 指纹锁档），`.github/workflows/dna-wake.yml` 每 6 小时自动执行五步唤醒并落心跳台账（`heartbeat.log`）。
 
 从零复活的最小活体路径见 [REBIRTH.md](REBIRTH.md)：种子唤醒 → 大脑唤醒（免费通道）→ 模块拉起 → 验档 → 进化重启。任何人和任何 AI 拿到本仓即可照做。
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">
+  🌐 <a href="https://www.huodouai.com">火斗云智 AIOS · 官网</a> ｜
+  🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope</a> ｜
+  🧭 <a href="https://github.com/tanbopiao#从这里开始--start-here">更多作品 · 门面导航</a>
+</p>
+
+<p align="center"><sub>Portal links auto-appended · 只增不覆盖 · Powered by YUANSHU</sub></p>
+<!-- PORTAL:END -->
